@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURORA KEEPSAKE LLC – Men's Office Wear</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --gold: #c8a96e;
+      --gold-light: #e8d5a3;
+      --cream: #f8f4ee;
+      --charcoal: #2d3748;
+      --mid: #718096;
+      --white: #ffffff;
+      --border: #e2d9cc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--charcoal); }
+    h1,h2,h3,h4,h5 { font-family: 'Playfair Display', serif; }
+
+    /* ===== NAVBAR ===== */
+    .navbar-brand-text { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--gold) !important; letter-spacing: 1px; }
+    .navbar-brand-sub { font-family: 'Jost', sans-serif; font-size: 0.6rem; letter-spacing: 3px; color: var(--gold-light); text-transform: uppercase; display: block; margin-top: -4px; }
+    nav.main-nav { background: var(--navy); padding: 12px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+    nav.main-nav .nav-link { color: rgba(255,255,255,0.8) !important; font-weight: 500; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 16px !important; transition: color 0.2s; }
+    nav.main-nav .nav-link:hover, nav.main-nav .nav-link.active { color: var(--gold) !important; }
+    .cart-btn { background: var(--gold); color: var(--navy) !important; border-radius: 2px; padding: 6px 16px !important; font-weight: 600; }
+    .cart-btn:hover { background: var(--gold-light); color: var(--navy) !important; }
+    #cartCount { background: #e53e3e; color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; font-weight: 700; }
+
+    /* ===== PAGE SYSTEM ===== */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ===== HERO ===== */
+    .hero { position: relative; height: 90vh; min-height: 550px; overflow: hidden; background: var(--navy); }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.45; position: absolute; top: 0; left: 0; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(13,27,42,0.85) 0%, rgba(13,27,42,0.3) 100%); }
+    .hero-content { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
+    .hero-badge { display: inline-block; background: var(--gold); color: var(--navy); font-size: 0.65rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 6px 16px; margin-bottom: 20px; }
+    .hero-title { font-size: clamp(2.5rem, 5vw, 4.5rem); color: var(--white); line-height: 1.1; margin-bottom: 20px; }
+    .hero-title span { color: var(--gold); }
+    .hero-desc { color: rgba(255,255,255,0.75); font-size: 1.05rem; font-weight: 300; line-height: 1.7; max-width: 480px; margin-bottom: 36px; }
+    .btn-gold { background: var(--gold); color: var(--navy); font-weight: 700; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; padding: 14px 36px; border: none; border-radius: 2px; cursor: pointer; transition: all 0.2s; }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-outline-gold { background: transparent; color: var(--gold); border: 1px solid var(--gold); font-weight: 600; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; padding: 13px 32px; border-radius: 2px; cursor: pointer; margin-left: 12px; transition: all 0.2s; }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--navy); }
+
+    /* ===== SECTION HEADINGS ===== */
+    .section-label { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+    .section-title { font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--navy); margin-bottom: 12px; }
+    .section-divider { width: 50px; height: 2px; background: var(--gold); margin-bottom: 32px; }
+
+    /* ===== FEATURES STRIP ===== */
+    .features-strip { background: var(--navy); padding: 28px 0; }
+    .feature-item { display: flex; align-items: center; gap: 14px; color: var(--white); }
+    .feature-item i { color: var(--gold); font-size: 1.4rem; }
+    .feature-item strong { display: block; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; }
+    .feature-item span { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+
+    /* ===== PRODUCT CARD ===== */
+    .product-card { background: var(--white); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; transition: box-shadow 0.25s, transform 0.25s; cursor: pointer; }
+    .product-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.12); transform: translateY(-4px); }
+    .product-card-img-wrap { position: relative; overflow: hidden; aspect-ratio: 3/4; }
+    .product-card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .product-card:hover .product-card-img-wrap img { transform: scale(1.06); }
+    .product-badge { position: absolute; top: 12px; left: 12px; background: #e53e3e; color: white; font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; padding: 4px 10px; text-transform: uppercase; }
+    .product-card-body { padding: 18px 16px 20px; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+    .product-prices { display: flex; align-items: center; gap: 10px; }
+    .price-sale { font-size: 1.05rem; font-weight: 700; color: #e53e3e; }
+    .price-original { font-size: 0.85rem; color: var(--mid); text-decoration: line-through; }
+    .product-card-actions { padding: 0 16px 16px; display: flex; gap: 8px; }
+    .btn-sm-gold { flex: 1; background: var(--navy); color: var(--white); border: none; padding: 9px; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: background 0.2s; }
+    .btn-sm-gold:hover { background: var(--gold); color: var(--navy); }
+    .btn-sm-outline { background: transparent; color: var(--navy); border: 1px solid var(--border); padding: 9px 14px; border-radius: 2px; cursor: pointer; transition: all 0.2s; font-size: 0.85rem; }
+    .btn-sm-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ===== ABOUT BANNER ===== */
+    .about-banner { background: var(--navy); color: var(--white); padding: 80px 0; position: relative; overflow: hidden; }
+    .about-banner::before { content: ''; position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(200,169,110,0.15) 0%, transparent 70%); border-radius: 50%; }
+
+    /* ===== PRODUCT DETAIL ===== */
+    .thumb-img { width: 72px; height: 90px; object-fit: cover; border: 2px solid transparent; cursor: pointer; border-radius: 2px; transition: border-color 0.2s; }
+    .thumb-img.active, .thumb-img:hover { border-color: var(--gold); }
+    .main-product-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; }
+    .variant-btn { border: 1.5px solid var(--border); background: var(--white); padding: 7px 18px; font-size: 0.8rem; font-weight: 500; border-radius: 2px; cursor: pointer; transition: all 0.2s; margin: 4px; }
+    .variant-btn.active, .variant-btn:hover { border-color: var(--navy); background: var(--navy); color: var(--white); }
+    .qty-wrap { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 2px; width: fit-content; }
+    .qty-btn { background: none; border: none; width: 36px; height: 36px; font-size: 1.1rem; cursor: pointer; color: var(--navy); }
+    .qty-input { width: 44px; text-align: center; border: none; border-left: 1px solid var(--border); border-right: 1px solid var(--border); height: 36px; font-weight: 600; font-size: 0.9rem; }
+    .qty-input:focus { outline: none; }
+
+    /* ===== CART ===== */
+    .cart-item { background: var(--white); border: 1px solid var(--border); border-radius: 4px; padding: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 16px; }
+    .cart-item-img { width: 80px; height: 100px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
+    .cart-summary { background: var(--white); border: 1px solid var(--border); border-radius: 4px; padding: 28px; }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--navy); color: rgba(255,255,255,0.75); padding: 60px 0 0; }
+    footer h6 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1rem; margin-bottom: 20px; letter-spacing: 0.5px; }
+    footer a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; display: block; margin-bottom: 10px; transition: color 0.2s; }
+    footer a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 50px; padding: 20px 0; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+    .subscribe-input { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--white); padding: 11px 14px; width: 100%; border-radius: 2px; font-size: 0.85rem; margin-bottom: 10px; }
+    .subscribe-input::placeholder { color: rgba(255,255,255,0.4); }
+    .subscribe-input:focus { outline: none; border-color: var(--gold); }
+    .btn-subscribe { background: var(--gold); color: var(--navy); border: none; padding: 11px 24px; font-weight: 700; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; width: 100%; border-radius: 2px; cursor: pointer; }
+    .btn-subscribe:hover { background: var(--gold-light); }
+
+    /* ===== POLICY PAGES ===== */
+    .policy-page { background: var(--white); padding: 60px 0; }
+    .policy-body h5 { font-family: 'Playfair Display', serif; color: var(--navy); margin: 28px 0 10px; font-size: 1.1rem; }
+    .policy-body p, .policy-body li { font-size: 0.92rem; line-height: 1.8; color: var(--charcoal); margin-bottom: 10px; }
+    .policy-hero { background: var(--navy); color: var(--white); padding: 60px 0 40px; margin-bottom: 0; }
+
+    /* ===== CONTACT ===== */
+    .contact-info-card { background: var(--navy); color: var(--white); border-radius: 4px; padding: 36px; height: 100%; }
+    .contact-info-card h5 { color: var(--gold); font-size: 1rem; margin-bottom: 6px; }
+    .contact-info-card p { color: rgba(255,255,255,0.75); font-size: 0.88rem; margin: 0; }
+    .contact-form-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 4px; padding: 40px; }
+    .form-control-custom { border: 1px solid var(--border); border-radius: 2px; padding: 11px 14px; font-size: 0.88rem; width: 100%; margin-bottom: 14px; font-family: 'Jost', sans-serif; }
+    .form-control-custom:focus { outline: none; border-color: var(--gold); }
+
+    /* ===== TOAST ===== */
+    .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; }
+    .toast-msg { background: var(--navy); color: var(--white); padding: 14px 22px; border-radius: 3px; border-left: 3px solid var(--gold); font-size: 0.88rem; margin-top: 8px; animation: slideIn 0.3s ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb-strip { background: var(--white); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .breadcrumb-strip a { color: var(--mid); text-decoration: none; font-size: 0.8rem; }
+    .breadcrumb-strip a:hover { color: var(--gold); }
+    .breadcrumb-strip span { color: var(--mid); font-size: 0.8rem; }
+
+    /* ===== RATINGS ===== */
+    .stars { color: #f6ad55; font-size: 0.85rem; }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      .hero { height: 70vh; }
+      .feature-item { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="main-nav navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#" onclick="showPage('home')">
+      <span class="navbar-brand-text">AURORA KEEPSAKE</span>
+      <span class="navbar-brand-sub">LLC &nbsp;·&nbsp; aurorakeepsake.com</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" style="border-color:rgba(255,255,255,0.3)">
+      <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('home')" data-page="home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('products')" data-page="products">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('about')" data-page="about">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('contact')" data-page="contact">Contact Us</a></li>
+        <li class="nav-item ms-2">
+          <a class="nav-link cart-btn" href="#" onclick="showPage('cart')">
+            <i class="fas fa-shopping-bag me-1"></i> Cart <span id="cartCount">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- =============================== HOME PAGE =============================== -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1600&q=80" alt="Men's office wear" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <div>
+        <div class="hero-badge">New Collection 2025</div>
+        <h1 class="hero-title">Dress With<br /><span>Confidence</span><br />& Purpose</h1>
+        <p class="hero-desc">Premium men's office wear crafted for comfort, professionalism, and modern workplace style. Every piece designed to make you feel your best.</p>
+        <button class="btn-gold" onclick="showPage('products')">Shop Collection</button>
+        <button class="btn-outline-gold" onclick="showPage('about')">Our Story</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <section class="features-strip">
+    <div class="container">
+      <div class="row g-3 text-center text-lg-start">
+        <div class="col-6 col-lg-3">
+          <div class="feature-item justify-content-center justify-content-lg-start">
+            <i class="fas fa-shipping-fast"></i>
+            <div><strong>Fast Shipping</strong><span>5–7 business days</span></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="feature-item justify-content-center justify-content-lg-start">
+            <i class="fas fa-undo-alt"></i>
+            <div><strong>30-Day Returns</strong><span>Hassle-free policy</span></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="feature-item justify-content-center justify-content-lg-start">
+            <i class="fas fa-shield-alt"></i>
+            <div><strong>Secure Payment</strong><span>100% protected</span></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="feature-item justify-content-center justify-content-lg-start">
+            <i class="fas fa-star"></i>
+            <div><strong>Premium Quality</strong><span>Carefully selected</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="py-5 mt-3">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label">Handpicked for You</div>
+        <h2 class="section-title">Featured Collection</h2>
+        <div class="section-divider mx-auto"></div>
+      </div>
+      <div class="row g-4" id="featuredGrid"></div>
+      <div class="text-center mt-5">
+        <button class="btn-gold" onclick="showPage('products')">View All Products</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT BANNER -->
+  <section class="about-banner">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-7">
+          <div class="section-label">Who We Are</div>
+          <h2 style="font-size:clamp(1.8rem,3vw,2.8rem); color:var(--white); margin-bottom:18px;">A Modern Men's<br /><span style="color:var(--gold)">Office Wear Brand</span></h2>
+          <p style="color:rgba(255,255,255,0.7); line-height:1.8; font-size:0.95rem; margin-bottom:28px;">We believe the right office outfit can help men feel confident, comfortable, and well-presented throughout the day. Located in Sheridan, WY — serving professionals across the United States.</p>
+          <button class="btn-gold" onclick="showPage('about')">Read Our Story</button>
+        </div>
+        <div class="col-lg-5">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80" alt="Professional style" style="width:100%; border-radius:4px; aspect-ratio:4/3; object-fit:cover; opacity:0.85;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label">Browse By Category</div>
+        <h2 class="section-title">Shop Your Style</h2>
+        <div class="section-divider mx-auto"></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div onclick="showPage('products')" style="position:relative; cursor:pointer; border-radius:4px; overflow:hidden; aspect-ratio:3/4;">
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4b4b19?w=600&q=80" alt="Dress Shirts" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,42,0.8),transparent 60%);display:flex;align-items:flex-end;padding:24px;">
+              <div><h5 style="color:var(--white);margin:0;font-size:1.2rem;">Dress Shirts</h5><span style="color:var(--gold);font-size:0.75rem;letter-spacing:2px;">Shop Now →</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div onclick="showPage('products')" style="position:relative; cursor:pointer; border-radius:4px; overflow:hidden; aspect-ratio:3/4;">
+            <img src="https://images.unsplash.com/photo-1602810316693-3667c854239a?w=600&q=80" alt="Trousers" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,42,0.8),transparent 60%);display:flex;align-items:flex-end;padding:24px;">
+              <div><h5 style="color:var(--white);margin:0;font-size:1.2rem;">Trousers</h5><span style="color:var(--gold);font-size:0.75rem;letter-spacing:2px;">Shop Now →</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div onclick="showPage('products')" style="position:relative; cursor:pointer; border-radius:4px; overflow:hidden; aspect-ratio:3/4;">
+            <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=600&q=80" alt="Blazers" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,42,0.8),transparent 60%);display:flex;align-items:flex-end;padding:24px;">
+              <div><h5 style="color:var(--white);margin:0;font-size:1.2rem;">Blazers & Suits</h5><span style="color:var(--gold);font-size:0.75rem;letter-spacing:2px;">Shop Now →</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =============================== PRODUCTS PAGE =============================== -->
+<div id="page-products" class="page">
+  <div class="policy-hero">
+    <div class="container">
+      <div class="section-label">Explore</div>
+      <h1 style="color:var(--white);font-size:2.5rem;margin-bottom:10px;">All Products</h1>
+      <p style="color:rgba(255,255,255,0.65);font-size:0.9rem;">Premium men's office wear — curated for the modern professional</p>
+    </div>
+  </div>
+  <div class="container py-5">
+    <div class="row g-4" id="allProductsGrid"></div>
+  </div>
+</div>
+
+<!-- =============================== PRODUCT DETAIL PAGE =============================== -->
+<div id="page-detail" class="page">
+  <div class="breadcrumb-strip">
+    <div class="container">
+      <a href="#" onclick="showPage('home')">Home</a> <span class="mx-2">/</span>
+      <a href="#" onclick="showPage('products')">Products</a> <span class="mx-2">/</span>
+      <span id="detailBreadcrumb">Product</span>
+    </div>
+  </div>
+  <div class="container py-5" id="detailContent"></div>
+  <!-- Related Products -->
+  <div class="container pb-5">
+    <h4 class="section-title mb-2">You May Also Like</h4>
+    <div class="section-divider"></div>
+    <div class="row g-4" id="relatedGrid"></div>
+  </div>
+</div>
+
+<!-- =============================== ABOUT PAGE =============================== -->
+<div id="page-about" class="page">
+  <div class="policy-hero">
+    <div class="container">
+      <div class="section-label">Our Story</div>
+      <h1 style="color:var(--white);font-size:2.5rem;margin-bottom:10px;">About Us</h1>
+    </div>
+  </div>
+  <div class="policy-page">
+    <div class="container">
+      <div class="row gy-5 align-items-center">
+        <div class="col-lg-6">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=700&q=80" alt="Aurora Keepsake" style="width:100%;border-radius:4px;aspect-ratio:4/3;object-fit:cover;" />
+        </div>
+        <div class="col-lg-6">
+          <div class="section-label">AURORA KEEPSAKE LLC</div>
+          <h2 class="section-title">Welcome to Aurora Keepsake</h2>
+          <div class="section-divider"></div>
+          <div class="policy-body">
+            <p>Welcome to <strong>AURORA KEEPSAKE LLC</strong>, a modern men's office wear brand dedicated to bringing confidence, comfort, and professional style into everyday work life. Located at 30 N GOULD ST STE N, SHERIDAN, WY, 82801, we specialize in thoughtfully selected men's office wear made for work, meetings, business settings, daily office routines, and polished professional looks.</p>
+            <p>At AURORA KEEPSAKE LLC, we believe that the right office outfit can help men feel confident, comfortable, and well-presented throughout the day. Our products are created to support a professional appearance, easy outfit matching, and everyday comfort.</p>
+            <p>Each piece is chosen with attention to fabric quality, fit, comfort, durability, practicality, and versatility, making it a reliable choice for men who value both style and professionalism.</p>
+            <p>We are passionate about offering men's office wear that combines modern design, dependable quality, and everyday sophistication. Whether you are looking for stylish workwear for the office, comfortable outfits for busy workdays, or versatile wardrobe essentials for professional occasions, AURORA KEEPSAKE LLC is here to help you dress with confidence, comfort, and effortless style.</p>
+          </div>
+        </div>
+      </div>
+      <div class="row g-4 mt-4">
+        <div class="col-md-4">
+          <div style="background:var(--navy);color:var(--white);padding:32px;border-radius:4px;text-align:center;">
+            <i class="fas fa-medal" style="color:var(--gold);font-size:2rem;margin-bottom:16px;display:block;"></i>
+            <h5>Premium Quality</h5>
+            <p style="color:rgba(255,255,255,0.65);font-size:0.85rem;margin:8px 0 0;">Every product selected for fabric, fit, and durability.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div style="background:var(--navy);color:var(--white);padding:32px;border-radius:4px;text-align:center;">
+            <i class="fas fa-user-tie" style="color:var(--gold);font-size:2rem;margin-bottom:16px;display:block;"></i>
+            <h5>Professional Style</h5>
+            <p style="color:rgba(255,255,255,0.65);font-size:0.85rem;margin:8px 0 0;">Modern designs for the confident, well-dressed professional.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div style="background:var(--navy);color:var(--white);padding:32px;border-radius:4px;text-align:center;">
+            <i class="fas fa-heart" style="color:var(--gold);font-size:2rem;margin-bottom:16px;display:block;"></i>
+            <h5>Customer First</h5>
+            <p style="color:rgba(255,255,255,0.65);font-size:0.85rem;margin:8px 0 0;">Dedicated service and transparent policies, always.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============================== CONTACT PAGE =============================== -->
+<div id="page-contact" class="page">
+  <div class="policy-hero">
+    <div class="container">
+      <div class="section-label">Get In Touch</div>
+      <h1 style="color:var(--white);font-size:2.5rem;margin-bottom:10px;">Contact Us</h1>
+    </div>
+  </div>
+  <div class="policy-page">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="contact-info-card">
+            <h4 style="color:var(--gold);font-family:'Playfair Display',serif;margin-bottom:28px;">AURORA KEEPSAKE LLC</h4>
+            <div class="mb-4">
+              <h5><i class="fas fa-envelope me-2"></i>Email</h5>
+              <p>contact@aurorakeepsake.com</p>
+            </div>
+            <div class="mb-4">
+              <h5><i class="fas fa-phone me-2"></i>Phone</h5>
+              <p>+1 682 737 8920</p>
+            </div>
+            <div class="mb-4">
+              <h5><i class="fas fa-map-marker-alt me-2"></i>Address</h5>
+              <p>30 N Gould St Ste N<br/>Sheridan, WY 82801<br/>United States</p>
+            </div>
+            <div class="mb-4">
+              <h5><i class="fas fa-clock me-2"></i>Business Hours</h5>
+              <p>Monday – Friday<br/>9:00 AM – 5:00 PM</p>
+            </div>
+            <div class="mt-4 pt-4" style="border-top:1px solid rgba(255,255,255,0.1);">
+              <a href="mailto:contact@aurorakeepsake.com" style="color:var(--gold);display:inline-block;"><i class="fas fa-envelope me-2"></i>contact@aurorakeepsake.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="contact-form-wrap">
+            <h4 style="color:var(--navy);margin-bottom:24px;">Send Us a Message</h4>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label style="font-size:0.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:block;">First Name</label>
+                <input type="text" class="form-control-custom" placeholder="John" />
+              </div>
+              <div class="col-md-6">
+                <label style="font-size:0.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:block;">Last Name</label>
+                <input type="text" class="form-control-custom" placeholder="Doe" />
+              </div>
+              <div class="col-12">
+                <label style="font-size:0.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:block;">Email Address</label>
+                <input type="email" class="form-control-custom" placeholder="john.doe@email.com" />
+              </div>
+              <div class="col-12">
+                <label style="font-size:0.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:block;">Subject</label>
+                <input type="text" class="form-control-custom" placeholder="How can we help?" />
+              </div>
+              <div class="col-12">
+                <label style="font-size:0.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:block;">Message</label>
+                <textarea class="form-control-custom" rows="5" placeholder="Write your message here..." style="resize:vertical;"></textarea>
+              </div>
+              <div class="col-12">
+                <button class="btn-gold" onclick="submitContact()">Send Message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============================== CART PAGE =============================== -->
+<div id="page-cart" class="page">
+  <div class="policy-hero">
+    <div class="container">
+      <div class="section-label">Review Your Items</div>
+      <h1 style="color:var(--white);font-size:2.5rem;margin-bottom:10px;">Shopping Cart</h1>
+    </div>
+  </div>
+  <div class="container py-5">
+    <div class="row g-4" id="cartContent"></div>
+  </div>
+</div>
+
+<!-- =============================== POLICY PAGES =============================== -->
+
+<!-- Privacy Policy -->
+<div id="page-privacy" class="page">
+  <div class="policy-hero"><div class="container"><div class="section-label">Legal</div><h1 style="color:var(--white);font-size:2.5rem;">Privacy Policy</h1></div></div>
+  <div class="policy-page"><div class="container" style="max-width:800px;"><div class="policy-body">
+    <p><strong>aurorakeepsake.com</strong> website is owned by AURORA KEEPSAKE LLC, which is a data controller of your personal data.</p>
+    <p>We have adopted this Privacy Policy, which determines how we are processing the information collected by aurorakeepsake.com, which also provides the reasons why we must collect certain personal data about you. Therefore, you must read this Privacy Policy before using aurorakeepsake.com website.</p>
+    <p>We take care of your personal data and undertake to guarantee its confidentiality and security.</p>
+    <h5>Personal Information We Collect</h5>
+    <p>When you visit aurorakeepsake.com, we automatically collect certain information about your device, including information about your web browser, IP address, time zone, and some of the installed cookies on your device. Additionally, as you browse the Site, we collect information about the individual web pages or products you view, what websites or search terms referred you to the Site, and how you interact with the Site. We refer to this automatically-collected information as "Device Information." Moreover, we might collect the personal data you provide to us (including but not limited to Name, Surname, Address, payment information, etc.) during registration to be able to fulfill the agreement.</p>
+    <h5>Why Do We Process Your Data?</h5>
+    <p>Our top priority is customer data security, and, as such, we may process only minimal user data, only as much as it is absolutely necessary to maintain the website. Information collected automatically is used only to identify potential cases of abuse and establish statistical information regarding website usage. This statistical information is not otherwise aggregated in such a way that it would identify any particular user of the system.</p>
+    <p>You can visit the website without telling us who you are or revealing any information, by which someone could identify you as a specific, identifiable individual. If, however, you wish to use some of the website's features, or you wish to receive our newsletter or provide other details by filling a form, you may provide personal data to us, such as your email, first name, last name, city of residence, organization, telephone number. Users who are uncertain about what information is mandatory are welcome to contact us via <a href="mailto:contact@aurorakeepsake.com" style="color:var(--gold);">contact@aurorakeepsake.com</a> or +16827378920.</p>
+    <h5>Your Rights</h5>
+    <p>If you are a European resident, you have the following rights related to your personal data: The right to be informed; The right of access; The right to rectification; The right to erasure; The right to restrict processing; The right to data portability; The right to object; Rights in relation to automated decision-making and profiling.</p>
+    <h5>Links to Other Websites</h5>
+    <p>Our website may contain links to other websites that are not owned or controlled by us. Please be aware that we are not responsible for such other websites or third parties' privacy practices.</p>
+    <h5>Information Security</h5>
+    <p>We secure information you provide on computer servers in a controlled, secure environment, protected from unauthorized access, use, or disclosure. We keep reasonable administrative, technical, and physical safeguards to protect against unauthorized access, use, modification, and personal data disclosure in its control and custody.</p>
+    <h5>Legal Disclosure</h5>
+    <p>We will disclose any information we collect, use or receive if required or permitted by law, such as to comply with a subpoena or similar legal process, and when we believe in good faith that disclosure is necessary to protect our rights, protect your safety or the safety of others, investigate fraud, or respond to a government request.</p>
+    <h5>Contact Information</h5>
+    <p>If you would like to contact us to understand more about this Policy or wish to contact us concerning any matter relating to individual rights and your Personal Information, you may send an email to <a href="mailto:contact@aurorakeepsake.com" style="color:var(--gold);">contact@aurorakeepsake.com</a>.</p>
+  </div></div></div>
+</div>
+
+<!-- Shipping Policy -->
+<div id="page-shipping" class="page">
+  <div class="policy-hero"><div class="container"><div class="section-label">Legal</div><h1 style="color:var(--white);font-size:2.5rem;">Shipping Policy</h1></div></div>
+  <div class="policy-page"><div class="container" style="max-width:800px;"><div class="policy-body">
+    <h5>Order Processing Time</h5>
+    <p>Orders are processed within 1–3 business days to ensure timely delivery for our customers at <strong>AURORA KEEPSAKE LLC</strong>.</p>
+    <h5>Shipping Options Available</h5>
+    <p>Standard shipping takes 5–7 business days, with expedited options available at checkout for faster delivery to your location in the United States and internationally.</p>
+    <h5>Transparent Shipping Policies</h5>
+    <p>We provide clear shipping policies to ensure transparency and customer satisfaction with every order. If you have questions, contact us at <a href="mailto:contact@aurorakeepsake.com" style="color:var(--gold);">contact@aurorakeepsake.com</a> or call +16827378920.</p>
+    <h5>Shipping Address</h5>
+    <p>AURORA KEEPSAKE LLC<br/>30 N Gould St Ste N<br/>Sheridan, WY 82801<br/>United States</p>
+  </div></div></div>
+</div>
+
+<!-- Terms & Conditions -->
+<div id="page-terms" class="page">
+  <div class="policy-hero"><div class="container"><div class="section-label">Legal</div><h1 style="color:var(--white);font-size:2.5rem;">Terms and Conditions</h1></div></div>
+  <div class="policy-page"><div class="container" style="max-width:800px;"><div class="policy-body">
+    <p>Welcome to <strong>AURORA KEEPSAKE LLC</strong>!</p>
+    <p>These terms and conditions outline the rules and regulations for the use of AURORA KEEPSAKE LLC's Website, located at <strong>https://aurorakeepsake.com</strong>.</p>
+    <p>By accessing this website, we assume you accept these terms and conditions. Do not continue to use aurorakeepsake.com if you do not agree to take all of the terms and conditions stated on this page.</p>
+    <h5>Cookies</h5>
+    <p>The website uses cookies to help personalize your online experience. By accessing aurorakeepsake.com, you agreed to use the required cookies. A cookie is a text file that is placed on your hard disk by a web page server. Cookies cannot be used to run programs or deliver viruses to your computer.</p>
+    <h5>License</h5>
+    <p>Unless otherwise stated, AURORA KEEPSAKE LLC and/or its licensors own the intellectual property rights for all material on aurorakeepsake.com. All intellectual property rights are reserved. You may access this from aurorakeepsake.com for your own personal use subjected to restrictions set in these terms and conditions.</p>
+    <p>You must not: Copy or republish material from aurorakeepsake.com; Sell, rent, or sub-license material from aurorakeepsake.com; Reproduce, duplicate or copy material from aurorakeepsake.com; Redistribute content from aurorakeepsake.com.</p>
+    <h5>Content Liability</h5>
+    <p>We shall not be held responsible for any content that appears on your Website. You agree to protect and defend us against all claims that are raised on your Website.</p>
+    <h5>Disclaimer</h5>
+    <p>To the maximum extent permitted by applicable law, we exclude all representations, warranties, and conditions relating to our website and the use of this website.</p>
+    <h5>Governing Law</h5>
+    <p>These Terms and Conditions shall be governed by and construed in accordance with the laws of the State of Wyoming, United States.</p>
+    <h5>Contact</h5>
+    <p>Questions? Email us at <a href="mailto:contact@aurorakeepsake.com" style="color:var(--gold);">contact@aurorakeepsake.com</a> or call +16827378920.</p>
+  </div></div></div>
+</div>
+
+<!-- Returns & Refunds -->
+<div id="page-returns" class="page">
+  <div class="policy-hero"><div class="container"><div class="section-label">Legal</div><h1 style="color:var(--white);font-size:2.5rem;">Returns &amp; Refunds Policy</h1></div></div>
+  <div class="policy-page"><div class="container" style="max-width:800px;"><div class="policy-body">
+    <p>You are entitled to cancel your order within <strong>30 days</strong> without giving any reason for doing so.</p>
+    <p>The deadline for canceling an order is 30 days from the date you received the goods or on which a third party you have appointed, who is not the carrier, takes possession of the product delivered.</p>
+    <p>In order to exercise your right of cancellation, you must inform us of your decision by means of a clear statement. You can inform us of your decision by email: <a href="mailto:contact@aurorakeepsake.com" style="color:var(--gold);">contact@aurorakeepsake.com</a></p>
+    <p>We will reimburse you no later than 30 days from the day on which we receive the returned goods. We will use the same means of payment as you used for the order, and you will not incur any fees for such reimbursement.</p>
+    <h5>Conditions for Returns</h5>
+    <p>In order for the goods to be eligible for a return, please make sure that: The goods were purchased in the last 30 days; The goods are in the original packaging.</p>
+    <h5>The Following Goods Cannot Be Returned</h5>
+    <ul>
+      <li>The supply of goods made to your specifications or clearly personalized.</li>
+      <li>The supply of goods which according to their nature are not suitable to be returned.</li>
+      <li>The supply of goods which are not suitable for return due to health protection or hygiene reasons and were unsealed after delivery.</li>
+      <li>The supply of goods which are, after delivery, according to their nature, inseparably mixed with other items.</li>
+    </ul>
+    <h5>Returning Goods</h5>
+    <p>You are responsible for the cost and risk of returning the goods to us. We cannot be held responsible for goods damaged or lost in return shipment. Therefore, we recommend an insured and trackable mail service.</p>
+    <h5>Contact Us</h5>
+    <p>If you have any questions about our Returns and Refunds Policy, please contact us by email: <a href="mailto:contact@aurorakeepsake.com" style="color:var(--gold);">contact@aurorakeepsake.com</a><br/>Phone: +16827378920<br/>Address: 30 N Gould St Ste N, Sheridan, WY 82801, United States</p>
+  </div></div></div>
+</div>
+
+<!-- =============================== FOOTER =============================== -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <!-- Col 1 -->
+      <div class="col-lg-4">
+        <h6 style="font-size:1.2rem;">AURORA KEEPSAKE LLC</h6>
+        <p style="font-size:0.85rem;line-height:1.7;margin-bottom:20px;">A modern men's office wear brand dedicated to bringing confidence, comfort, and professional style into everyday work life.</p>
+        <div style="font-size:0.83rem;line-height:1.9;">
+          <div><i class="fas fa-envelope me-2" style="color:var(--gold);"></i><a href="mailto:contact@aurorakeepsake.com" style="color:rgba(255,255,255,0.65);text-decoration:none;display:inline;">contact@aurorakeepsake.com</a></div>
+          <div><i class="fas fa-phone me-2" style="color:var(--gold);"></i>+1 682 737 8920</div>
+          <div><i class="fas fa-map-marker-alt me-2" style="color:var(--gold);"></i>30 N Gould St Ste N, Sheridan, WY 82801 US</div>
+        </div>
+      </div>
+      <!-- Col 2 -->
+      <div class="col-6 col-lg-2">
+        <h6>Quick Links</h6>
+        <a href="#" onclick="showPage('about')">About Us</a>
+        <a href="#" onclick="showPage('contact')">Contact Us</a>
+        <a href="#" onclick="showPage('privacy')">Privacy Policy</a>
+        <a href="#" onclick="showPage('shipping')">Shipping Policy</a>
+        <a href="#" onclick="showPage('terms')">Terms & Conditions</a>
+        <a href="#" onclick="showPage('returns')">Returns & Refunds</a>
+      </div>
+      <!-- Col 3: Subscribe -->
+      <div class="col-lg-4 ms-lg-auto">
+        <h6>Stay Updated</h6>
+        <p style="font-size:0.82rem;margin-bottom:16px;">Subscribe to our newsletter and get exclusive offers and style tips delivered to your inbox.</p>
+        <input type="email" class="subscribe-input" placeholder="Your email address" id="subEmail" />
+        <button class="btn-subscribe" onclick="subscribe()"><i class="fas fa-paper-plane me-2"></i>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>&copy; 2025 AURORA KEEPSAKE LLC · aurorakeepsake.com · All Rights Reserved</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+// ============================================================
+// PRODUCT DATA (8 products, each with multiple images)
+// ============================================================
+const products = [
+  {
+    id: 1,
+    name: "Classic Oxford Dress Shirt",
+    category: "Shirts",
+    price: 89.99,
+    salePrice: 64.99,
+    badge: "SALE",
+    rating: 4.8,
+    reviews: 124,
+    description: "A timeless Oxford dress shirt crafted from 100% premium cotton. Features a spread collar, button-down cuffs, and a tailored fit that looks impeccable whether worn alone or under a blazer. Perfect for office settings, client meetings, and formal occasions.",
+    images: [
+      "https://images.unsplash.com/photo-1594938298603-c8148c4b4b19?w=800&q=80",
+      "https://images.unsplash.com/photo-1602810316693-3667c854239a?w=800&q=80",
+      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=800&q=80",
+      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80"
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["White", "Sky Blue", "Light Grey"]
+  },
+  {
+    id: 2,
+    name: "Slim Fit Dress Trousers",
+    category: "Trousers",
+    price: 119.99,
+    salePrice: 84.99,
+    badge: "SALE",
+    rating: 4.7,
+    reviews: 89,
+    description: "Slim-fit dress trousers with a modern silhouette. Features a flat-front design, interior waistband, and premium wool-blend fabric that drapes beautifully. Ideal for office wear or smart-casual occasions.",
+    images: [
+      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=800&q=80",
+      "https://images.unsplash.com/photo-1548624313-0396a75a5e1e?w=800&q=80",
+      "https://images.unsplash.com/photo-1506634572416-48cdfe530110?w=800&q=80",
+      "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800&q=80"
+    ],
+    sizes: ["28", "30", "32", "34", "36", "38"],
+    colors: ["Charcoal", "Navy", "Black"]
+  },
+  {
+    id: 3,
+    name: "Professional Slim Blazer",
+    category: "Blazers",
+    price: 199.99,
+    salePrice: 149.99,
+    badge: "BESTSELLER",
+    rating: 4.9,
+    reviews: 203,
+    description: "A sharp single-breasted slim blazer that elevates any professional ensemble. Crafted from a premium poly-wool blend with a structured shoulder and notched lapel. Available in versatile colorways that pair easily with dress shirts and trousers.",
+    images: [
+      "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800&q=80",
+      "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&q=80",
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&q=80"
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["Navy", "Charcoal", "Black"]
+  },
+  {
+    id: 4,
+    name: "Business Chino Pants",
+    category: "Trousers",
+    price: 89.99,
+    salePrice: 69.99,
+    badge: "NEW",
+    rating: 4.6,
+    reviews: 67,
+    description: "Smart business chinos with a comfortable straight-leg fit. Made from stretch-cotton for all-day comfort. Ideal for casual Fridays or smart-casual office environments.",
+    images: [
+      "https://images.unsplash.com/photo-1506634572416-48cdfe530110?w=800&q=80",
+      "https://images.unsplash.com/photo-1548624313-0396a75a5e1e?w=800&q=80",
+      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=800&q=80",
+      "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=800&q=80"
+    ],
+    sizes: ["28", "30", "32", "34", "36"],
+    colors: ["Khaki", "Grey", "Navy"]
+  },
+  {
+    id: 5,
+    name: "Merino Wool Crew Neck",
+    category: "Knitwear",
+    price: 129.99,
+    salePrice: 94.99,
+    badge: "SALE",
+    rating: 4.8,
+    reviews: 156,
+    description: "Luxuriously soft 100% merino wool crew neck sweater. A versatile office essential that layers beautifully over shirts or under blazers. Breathable, anti-itch, and temperature-regulating for year-round wear.",
+    images: [
+      "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=800&q=80",
+      "https://images.unsplash.com/photo-1599409636295-e3cf3538f212?w=800&q=80",
+      "https://images.unsplash.com/photo-1514866747592-c2d279258a78?w=800&q=80",
+      "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=800&q=80"
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["Navy", "Camel", "Grey", "Burgundy"]
+  },
+  {
+    id: 6,
+    name: "Premium Tie Collection",
+    category: "Accessories",
+    price: 49.99,
+    salePrice: 34.99,
+    badge: "SALE",
+    rating: 4.5,
+    reviews: 44,
+    description: "Elevate your professional look with our premium silk-blend tie collection. Features subtle patterns and solid colorways that complement any office outfit. Each tie is hand-finished and pre-knotted for a perfect dimple every time.",
+    images: [
+      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=800&q=80",
+      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80",
+      "https://images.unsplash.com/photo-1594938298603-c8148c4b4b19?w=800&q=80",
+      "https://images.unsplash.com/photo-1602810316693-3667c854239a?w=800&q=80"
+    ],
+    sizes: ["One Size"],
+    colors: ["Navy Stripe", "Burgundy", "Silver Grey", "Classic Black"]
+  },
+  {
+    id: 7,
+    name: "Formal Leather Oxford Shoes",
+    category: "Footwear",
+    price: 249.99,
+    salePrice: 189.99,
+    badge: "PREMIUM",
+    rating: 4.9,
+    reviews: 312,
+    description: "Handcrafted genuine leather Oxford shoes with a sleek cap-toe design. Features a cushioned insole, durable rubber sole, and Goodyear welt construction for longevity and easy resoling. A cornerstone of any professional wardrobe.",
+    images: [
+      "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=800&q=80",
+      "https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=800&q=80",
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80",
+      "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?w=800&q=80"
+    ],
+    sizes: ["7", "8", "9", "10", "11", "12"],
+    colors: ["Black", "Tan", "Dark Brown"]
+  },
+  {
+    id: 8,
+    name: "Executive Slim Fit Suit",
+    category: "Suits",
+    price: 399.99,
+    salePrice: 299.99,
+    badge: "NEW",
+    rating: 4.9,
+    reviews: 78,
+    description: "A full executive slim-fit suit that commands respect in any boardroom. Features a two-button jacket with notched lapels, double-vented back, and matching flat-front trousers. Crafted from a premium wool-poly blend for comfort and sharp silhouette.",
+    images: [
+      "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&q=80",
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&q=80",
+      "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800&q=80"
+    ],
+    sizes: ["36R", "38R", "40R", "42R", "44R", "46R"],
+    colors: ["Charcoal", "Navy", "Black"]
+  }
+];
+
+// ============================================================
+// CART STATE
+// ============================================================
+let cart = JSON.parse(localStorage.getItem('ak_cart') || '[]');
+
+function saveCart() { localStorage.setItem('ak_cart', JSON.stringify(cart)); updateCartCount(); }
+function updateCartCount() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = total;
+}
+
+function addToCart(productId, qty = 1, size = '', color = '') {
+  const p = products.find(x => x.id === productId);
+  if (!p) return;
+  const key = `${productId}-${size}-${color}`;
+  const existing = cart.find(i => i.key === key);
+  if (existing) { existing.qty += qty; }
+  else { cart.push({ key, productId, name: p.name, price: p.salePrice, image: p.images[0], size, color, qty }); }
+  saveCart();
+  showToast(`<i class="fas fa-check-circle me-2" style="color:var(--gold)"></i>${p.name} added to cart`);
+}
+
+function removeFromCart(key) {
+  cart = cart.filter(i => i.key !== key);
+  saveCart();
+  renderCart();
+}
+
+function updateCartQty(key, delta) {
+  const item = cart.find(i => i.key === key);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart();
+  renderCart();
+}
+
+function cartTotal() { return cart.reduce((s, i) => s + i.price * i.qty, 0); }
+
+// ============================================================
+// PAGE ROUTING
+// ============================================================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('data-page') === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'cart') renderCart();
+}
+
+// ============================================================
+// RENDER PRODUCT CARDS
+// ============================================================
+function productCardHTML(p, small = false) {
+  return `
+    <div class="product-card" onclick="openDetail(${p.id})">
+      <div class="product-card-img-wrap">
+        <img src="${p.images[0]}" alt="${p.name}" loading="lazy" />
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+      </div>
+      <div class="product-card-body">
+        <div style="font-size:0.7rem;color:var(--mid);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="stars mb-1">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))} <span style="color:var(--mid);font-size:0.75rem;">(${p.reviews})</span></div>
+        <div class="product-prices">
+          <span class="price-sale">$${p.salePrice.toFixed(2)}</span>
+          <span class="price-original">$${p.price.toFixed(2)}</span>
+          <span style="background:#fef3f2;color:#e53e3e;font-size:0.65rem;font-weight:700;padding:2px 6px;border-radius:2px;">${Math.round((1-p.salePrice/p.price)*100)}% OFF</span>
+        </div>
+      </div>
+      <div class="product-card-actions" onclick="event.stopPropagation()">
+        <button class="btn-sm-gold" onclick="addToCart(${p.id},1,'${p.sizes[0]}','${p.colors[0]}')"><i class="fas fa-shopping-bag me-1"></i>Add to Cart</button>
+        <button class="btn-sm-outline" onclick="openDetail(${p.id})" title="Quick View"><i class="fas fa-eye"></i></button>
+      </div>
+    </div>`;
+}
+
+function renderFeatured() {
+  const grid = document.getElementById('featuredGrid');
+  const featured = products.slice(0, 4);
+  grid.innerHTML = featured.map(p => `<div class="col-sm-6 col-lg-3">${productCardHTML(p)}</div>`).join('');
+}
+
+function renderAllProducts() {
+  const grid = document.getElementById('allProductsGrid');
+  grid.innerHTML = products.map(p => `<div class="col-sm-6 col-lg-3">${productCardHTML(p)}</div>`).join('');
+}
+
+// ============================================================
+// PRODUCT DETAIL
+// ============================================================
+let currentDetail = null;
+let detailSelectedSize = '';
+let detailSelectedColor = '';
+let detailQty = 1;
+
+function openDetail(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  currentDetail = p;
+  detailSelectedSize = p.sizes[0];
+  detailSelectedColor = p.colors[0];
+  detailQty = 1;
+  document.getElementById('detailBreadcrumb').textContent = p.name;
+
+  const discount = Math.round((1 - p.salePrice / p.price) * 100);
+  const thumbs = p.images.map((img, i) =>
+    `<img src="${img}" class="thumb-img ${i===0?'active':''}" alt="thumb ${i+1}" onclick="changeMainImg(this, '${img}')" />`
+  ).join('');
+
+  const sizes = p.sizes.map(s =>
+    `<button class="variant-btn${s===p.sizes[0]?' active':''}" onclick="selectSize(this,'${s}')">${s}</button>`
+  ).join('');
+
+  const colors = p.colors.map((c, i) =>
+    `<button class="variant-btn${i===0?' active':''}" onclick="selectColor(this,'${c}')">${c}</button>`
+  ).join('');
+
+  document.getElementById('detailContent').innerHTML = `
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <div style="display:flex;gap:12px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">${thumbs}</div>
+          <div style="flex:1;">
+            <img id="mainDetailImg" class="main-product-img" src="${p.images[0]}" alt="${p.name}" />
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div style="font-size:0.7rem;color:var(--mid);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;">${p.category}</div>
+        <h1 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--navy);margin-bottom:12px;">${p.name}</h1>
+        <div class="stars mb-3">${'★'.repeat(Math.floor(p.rating))} <span style="color:var(--mid);font-size:0.85rem;">${p.rating} (${p.reviews} reviews)</span></div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+          <span style="font-size:2rem;font-weight:700;color:#e53e3e;">$${p.salePrice.toFixed(2)}</span>
+          <span style="font-size:1.1rem;color:var(--mid);text-decoration:line-through;">$${p.price.toFixed(2)}</span>
+          <span style="background:#fef3f2;color:#e53e3e;font-weight:700;padding:4px 10px;font-size:0.78rem;border-radius:2px;">SAVE ${discount}%</span>
+        </div>
+        <p style="font-size:0.9rem;line-height:1.8;color:var(--charcoal);margin-bottom:28px;">${p.description}</p>
+        
+        <div style="margin-bottom:20px;">
+          <div style="font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Size: <span id="selectedSizeLabel" style="color:var(--gold);">${p.sizes[0]}</span></div>
+          <div>${sizes}</div>
+        </div>
+        
+        <div style="margin-bottom:24px;">
+          <div style="font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Color: <span id="selectedColorLabel" style="color:var(--gold);">${p.colors[0]}</span></div>
+          <div>${colors}</div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:28px;">
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="changeDetailQty(-1)">−</button>
+            <input class="qty-input" id="detailQtyInput" type="number" value="1" min="1" readonly />
+            <button class="qty-btn" onclick="changeDetailQty(1)">+</button>
+          </div>
+          <div style="font-size:0.78rem;color:var(--mid);">In Stock</div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn-gold" style="flex:1;min-width:160px;" onclick="addDetailToCart()"><i class="fas fa-shopping-bag me-2"></i>Add to Cart</button>
+          <button class="btn-outline-gold" onclick="buyNow()">Buy Now</button>
+        </div>
+
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border);">
+          <div style="display:flex;gap:24px;font-size:0.8rem;color:var(--mid);">
+            <span><i class="fas fa-shipping-fast me-1" style="color:var(--gold);"></i>Free Shipping on orders $150+</span>
+            <span><i class="fas fa-undo me-1" style="color:var(--gold);"></i>30-Day Returns</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  // Related products
+  const related = products.filter(x => x.id !== id).slice(0, 4);
+  document.getElementById('relatedGrid').innerHTML = related.map(p =>
+    `<div class="col-sm-6 col-lg-3">${productCardHTML(p)}</div>`
+  ).join('');
+
+  showPage('detail');
+}
+
+function changeMainImg(thumb, src) {
+  document.getElementById('mainDetailImg').src = src;
+  document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+
+function selectSize(btn, size) {
+  detailSelectedSize = size;
+  document.getElementById('selectedSizeLabel').textContent = size;
+  btn.closest('div').querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function selectColor(btn, color) {
+  detailSelectedColor = color;
+  document.getElementById('selectedColorLabel').textContent = color;
+  btn.closest('div').querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function changeDetailQty(delta) {
+  detailQty = Math.max(1, detailQty + delta);
+  document.getElementById('detailQtyInput').value = detailQty;
+}
+
+function addDetailToCart() {
+  if (!currentDetail) return;
+  addToCart(currentDetail.id, detailQty, detailSelectedSize, detailSelectedColor);
+}
+
+function buyNow() {
+  addDetailToCart();
+  showPage('cart');
+}
+
+// ============================================================
+// RENDER CART
+// ============================================================
+function renderCart() {
+  const container = document.getElementById('cartContent');
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="col-12 text-center py-5">
+        <i class="fas fa-shopping-bag" style="font-size:4rem;color:var(--border);margin-bottom:20px;display:block;"></i>
+        <h4 style="color:var(--navy);">Your cart is empty</h4>
+        <p style="color:var(--mid);">Explore our collection and find the perfect office wear.</p>
+        <button class="btn-gold mt-3" onclick="showPage('products')">Browse Products</button>
+      </div>`;
+    return;
+  }
+
+  const itemsHTML = cart.map(item => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.image}" alt="${item.name}" />
+      <div style="flex:1;">
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy);margin-bottom:4px;">${item.name}</div>
+        <div style="font-size:0.78rem;color:var(--mid);margin-bottom:10px;">${item.size ? 'Size: '+item.size : ''} ${item.color ? '· Color: '+item.color : ''}</div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="updateCartQty('${item.key}',-1)">−</button>
+            <input class="qty-input" value="${item.qty}" readonly />
+            <button class="qty-btn" onclick="updateCartQty('${item.key}',1)">+</button>
+          </div>
+          <span style="font-size:0.85rem;color:var(--mid);">$${item.price.toFixed(2)} each</span>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-weight:700;font-size:1.1rem;color:var(--navy);margin-bottom:8px;">$${(item.price*item.qty).toFixed(2)}</div>
+        <button onclick="removeFromCart('${item.key}')" style="background:none;border:none;color:#e53e3e;font-size:0.8rem;cursor:pointer;"><i class="fas fa-trash-alt"></i> Remove</button>
+      </div>
+    </div>`).join('');
+
+  const subtotal = cartTotal();
+  const shipping = subtotal >= 150 ? 0 : 9.99;
+  const total = subtotal + shipping;
+
+  container.innerHTML = `
+    <div class="col-lg-8">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h4 style="color:var(--navy);margin:0;">Cart (${cart.length} item${cart.length>1?'s':''})</h4>
+        <button onclick="clearCart()" style="background:none;border:none;color:#e53e3e;font-size:0.8rem;cursor:pointer;"><i class="fas fa-trash me-1"></i>Clear Cart</button>
+      </div>
+      ${itemsHTML}
+    </div>
+    <div class="col-lg-4">
+      <div class="cart-summary">
+        <h5 style="color:var(--navy);font-family:'Playfair Display',serif;margin-bottom:24px;">Order Summary</h5>
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.88rem;"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.88rem;"><span>Shipping</span><span>${shipping===0?'<span style="color:green;">FREE</span>':'$'+shipping.toFixed(2)}</span></div>
+        ${shipping > 0 ? `<div style="background:#fffbf0;border:1px solid var(--gold-light);border-radius:3px;padding:10px;font-size:0.78rem;color:var(--charcoal);margin-bottom:12px;"><i class="fas fa-info-circle me-1" style="color:var(--gold);"></i>Add $${(150-subtotal).toFixed(2)} more for FREE shipping!</div>` : ''}
+        <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px;display:flex;justify-content:space-between;font-weight:700;font-size:1.05rem;color:var(--navy);"><span>Total</span><span>$${total.toFixed(2)}</span></div>
+        <button class="btn-gold w-100 mt-4" style="width:100%;" onclick="checkout()"><i class="fas fa-lock me-2"></i>Proceed to Checkout</button>
+        <button class="btn-outline-gold w-100 mt-2" style="width:100%;margin-left:0;" onclick="showPage('products')">Continue Shopping</button>
+        <div style="margin-top:20px;text-align:center;">
+          <div style="font-size:0.75rem;color:var(--mid);">Secure Checkout</div>
+          <div style="font-size:1.2rem;color:var(--mid);margin-top:4px;">
+            <i class="fab fa-cc-visa me-1"></i><i class="fab fa-cc-mastercard me-1"></i><i class="fab fa-cc-paypal me-1"></i><i class="fab fa-cc-amex"></i>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function clearCart() {
+  if (confirm('Remove all items from cart?')) { cart = []; saveCart(); renderCart(); }
+}
+
+function checkout() {
+  showToast('<i class="fas fa-check-circle me-2" style="color:var(--gold)"></i>Redirecting to secure checkout...');
+  setTimeout(() => { alert('Checkout integration coming soon!\n\nFor orders, contact:\ncontact@aurorakeepsake.com\n+1 682 737 8920'); }, 800);
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const c = document.getElementById('toastContainer');
+  const div = document.createElement('div');
+  div.className = 'toast-msg';
+  div.innerHTML = msg;
+  c.appendChild(div);
+  setTimeout(() => div.remove(), 3500);
+}
+
+// ============================================================
+// CONTACT / SUBSCRIBE
+// ============================================================
+function submitContact() {
+  showToast('<i class="fas fa-check-circle me-2" style="color:var(--gold)"></i>Message sent! We\'ll reply within 24 hours.');
+}
+
+function subscribe() {
+  const v = document.getElementById('subEmail').value.trim();
+  if (!v || !v.includes('@')) { showToast('<i class="fas fa-exclamation me-2" style="color:#e53e3e;"></i>Please enter a valid email.'); return; }
+  document.getElementById('subEmail').value = '';
+  showToast('<i class="fas fa-check-circle me-2" style="color:var(--gold)"></i>You\'re subscribed! Welcome to Aurora Keepsake.');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderFeatured();
+  renderAllProducts();
+  updateCartCount();
+});
+</script>
+</body>
+</html>
